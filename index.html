@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cruz Revenue Lab — More sales from Meta &amp; TikTok</title>
+<meta name="description" content="Cruz Revenue Lab helps eCom founders turn Meta and TikTok ad spend into predictable revenue. Audit, build, scale. Book a call." />
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     CRUZ REVENUE LAB_  — one-page site
+     Design system: NOVA editorial brutalist (DESIGN.md)
+     Palette: ink + acid + hot + neutrals. Sharp edges. Uppercase display.
+     ============================================================ */
+
+  :root{
+    /* color */
+    --ink:#0D0D0D;
+    --paper:#FFFFFF;
+    --acid:#CCFF00;
+    --hot:#FF1F6E;
+    --smoke:#F2F2F2;
+    --ash:#999999;
+    --ink-2:#151515;
+    --line:rgba(255,255,255,.12);
+
+    /* type scale — confident jumps */
+    --t-hero:clamp(3.6rem, 9.2vw, 8rem);
+    --t-xl:clamp(2.4rem, 5.5vw, 4.25rem);
+    --t-lg:clamp(1.75rem, 3.2vw, 2.6rem);
+    --t-md:clamp(1.125rem, 1.6vw, 1.4rem);
+    --t-sm:clamp(1rem, 1.1vw, 1.0625rem);
+    --t-xs:.8125rem;
+
+    /* spacing scale (8px base) */
+    --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px;
+    --s-5:40px; --s-6:64px; --s-7:96px; --s-8:140px;
+
+    --maxw:1180px;
+    --nav-h:68px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+    font-size:var(--t-sm);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:"Barlow Condensed",sans-serif;
+    text-transform:uppercase;
+    letter-spacing:-0.02em;
+    line-height:0.92;
+    font-weight:900;
+    margin:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  p{margin:0;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s-4);}
+
+  /* label + metadata conventions */
+  .label{
+    font-family:"Space Mono",monospace;
+    font-size:var(--t-xs);
+    letter-spacing:.04em;
+    color:var(--ash);
+    text-transform:none;
+  }
+  .meta{
+    font-family:"Space Mono",monospace;
+    font-size:var(--t-xs);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ash);
+  }
+  .hl{ color:var(--acid); }
+  .hl-hot{ color:var(--hot); }
+  .em-acid{ color:var(--acid); }
+  .em-hot{ color:var(--hot); }
+
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:.55em;
+    font-family:"Space Mono",monospace;
+    font-weight:700; font-size:.8125rem;
+    letter-spacing:.06em; text-transform:uppercase;
+    padding:14px 22px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    will-change:transform;
+  }
+  .btn--acid{ background:var(--acid); color:var(--ink); }
+  .btn--acid:hover{ transform:translateY(-2px); }
+  .btn--ghost{ background:transparent; color:var(--paper); border-color:var(--line); }
+  .btn--ghost:hover{ transform:translateY(-2px); border-color:var(--paper); }
+  .btn--block{ width:100%; justify-content:center; }
+  .btn .arw{ transition:transform .18s ease; }
+  .btn:hover .arw{ transform:translateX(3px); }
+
+  /* ============================== NAV ============================== */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    height:var(--nav-h);
+    display:flex; align-items:center;
+    background:rgba(13,13,13,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .nav.scrolled{ background:rgba(13,13,13,.92); }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; width:100%; }
+  .brand{
+    font-family:"Barlow Condensed",sans-serif;
+    font-weight:800; text-transform:uppercase;
+    font-size:1.25rem; letter-spacing:.01em;
+    display:flex; align-items:center; gap:.5ch;
+  }
+  .brand .dot{ color:var(--hot); }
+  .nav-links{ display:flex; align-items:center; gap:var(--s-5); }
+  .nav-links a{
+    font-family:"Space Mono",monospace;
+    font-size:.8125rem; letter-spacing:.03em; color:var(--ash);
+    transition:color .18s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-cta{ display:flex; align-items:center; gap:var(--s-4); }
+  .nav-toggle{ display:none; }
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+  }
+
+  /* ============================== HERO ============================== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex; align-items:center;
+    padding:calc(var(--nav-h) + var(--s-7)) 0 var(--s-7);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  /* mesh field: ink base + drifting blurred brand-color shapes (transform-only anim) */
+  .mesh{ position:absolute; inset:-15% -10%; z-index:-2; }
+  .blob{
+    position:absolute; border-radius:50%;
+    filter:blur(70px);
+    opacity:.55;
+    will-change:transform;
+  }
+  .blob.b1{ width:46vw; height:46vw; left:-6%; top:-8%;
+    background:radial-gradient(circle at 30% 30%, var(--acid), transparent 62%);
+    animation:drift1 22s ease-in-out infinite alternate; }
+  .blob.b2{ width:44vw; height:44vw; right:-8%; top:2%;
+    background:radial-gradient(circle at 60% 40%, var(--hot), transparent 60%);
+    opacity:.45;
+    animation:drift2 26s ease-in-out infinite alternate; }
+  .blob.b3{ width:52vw; height:52vw; left:22%; bottom:-24%;
+    background:radial-gradient(circle at 50% 50%, #3aa0ff, transparent 60%);
+    opacity:.28;
+    animation:drift3 30s ease-in-out infinite alternate; }
+  .mesh-veil{ position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(120% 90% at 50% 0%, transparent 40%, rgba(13,13,13,.55) 100%),
+      linear-gradient(180deg, rgba(13,13,13,.15), rgba(13,13,13,.75)); }
+  .grain-lines{ position:absolute; inset:0; z-index:-1; opacity:.5;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px);
+    background-size:100% 46px;
+    mask-image:linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+    -webkit-mask-image:linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+
+  @keyframes drift1{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(6%,5%,0) scale(1.12);} }
+  @keyframes drift2{ from{transform:translate3d(0,0,0) scale(1.05);} to{transform:translate3d(-7%,4%,0) scale(0.92);} }
+  @keyframes drift3{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(4%,-6%,0) scale(1.15);} }
+  @media (prefers-reduced-motion: reduce){ .blob{ animation:none; } }
+
+  .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:var(--s-6); align-items:center; }
+  @media (max-width:960px){ .hero-grid{ grid-template-columns:1fr; gap:var(--s-5); } }
+
+  .hero-tag{ display:inline-flex; align-items:center; gap:.6ch; margin-bottom:var(--s-4); }
+  .hero-tag .live{ width:8px; height:8px; border-radius:50%; background:var(--hot);
+    box-shadow:0 0 0 0 rgba(255,31,110,.6); animation:pulse 2.2s ease-out infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(255,31,110,.55);} 70%{box-shadow:0 0 0 10px rgba(255,31,110,0);} 100%{box-shadow:0 0 0 0 rgba(255,31,110,0);} }
+  @media (prefers-reduced-motion: reduce){ .hero-tag .live{ animation:none; } }
+
+  h1{ font-size:var(--t-hero); }
+  .hero h1{ margin-bottom:var(--s-4); letter-spacing:-.035em; }
+  .hero-sub{ color:#d8d8d8; font-size:var(--t-md); max-width:34ch; margin-bottom:var(--s-5); }
+  .hero-cta{ display:flex; align-items:center; gap:var(--s-4); flex-wrap:wrap; }
+  .hero-proof{ margin-top:var(--s-5); display:flex; gap:var(--s-5); flex-wrap:wrap; }
+  .hero-proof .stat b{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; color:var(--acid); display:block; line-height:1; }
+  .hero-proof .stat span{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); text-transform:uppercase; letter-spacing:.05em; }
+
+  /* frosted glass card */
+  .glass{
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(18px) saturate(1.1);
+    -webkit-backdrop-filter:blur(18px) saturate(1.1);
+    padding:var(--s-5);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  }
+  .glass .g-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--s-4); }
+  .glass h3{ font-size:var(--t-lg); margin-bottom:var(--s-3); }
+  .glass ul{ list-style:none; margin:0 0 var(--s-4); padding:0; }
+  .glass li{ display:flex; gap:.7ch; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:var(--t-sm); color:#e6e6e6; }
+  .glass li:last-child{ border-bottom:0; }
+  .glass li .plus{ color:var(--acid); font-weight:700; }
+
+  /* ============================== SECTIONS ============================== */
+  section{ padding:var(--s-8) 0; }
+  @media (max-width:720px){ section{ padding:var(--s-7) 0; } }
+
+  .sec-head{ max-width:720px; margin-bottom:var(--s-6); }
+  .sec-head .kicker{ display:block; margin-bottom:var(--s-3); }
+  .sec-head h2{ font-size:var(--t-xl); line-height:1.0; }
+  .sec-head p{ color:var(--ash); margin-top:var(--s-3); font-size:var(--t-md); max-width:52ch; }
+
+  /* HOW IT WORKS */
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); }
+  @media (max-width:820px){ .steps{ grid-template-columns:1fr; } }
+  .step{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    padding:var(--s-5);
+    position:relative;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .step:hover{ transform:translateY(-4px); border-color:rgba(204,255,0,.4); }
+  .step .num{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); }
+  .step .ico{ width:44px; height:44px; margin:var(--s-4) 0 var(--s-3); color:var(--acid); }
+  .step h3{ font-size:var(--t-lg); margin-bottom:var(--s-3); }
+  .step p{ color:var(--ash); }
+
+  /* BY THE NUMBERS — static band, no animation */
+  .bynum{ background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:var(--s-7) 0; }
+  .bynum .kick{ display:block; margin-bottom:var(--s-5); }
+  .bynum-grid{ display:grid; grid-template-columns:repeat(3,1fr); }
+  .bn{ padding:0 var(--s-5); border-left:1px solid var(--line); }
+  .bn:first-child{ padding-left:0; border-left:0; }
+  .bn b{ display:block; font-family:"Barlow Condensed",sans-serif; font-weight:900; letter-spacing:-.02em;
+    font-size:clamp(3.25rem, 6.5vw, 5.5rem); line-height:.85; }
+  .bn .u{ color:var(--acid); font-size:.42em; }
+  .bn > span{ display:block; margin-top:var(--s-3); font-family:"Space Mono",monospace; font-size:var(--t-xs);
+    text-transform:uppercase; letter-spacing:.05em; color:var(--ash); }
+  @media (max-width:720px){
+    .bynum-grid{ grid-template-columns:1fr; gap:var(--s-5); }
+    .bn{ padding:0; border-left:0; border-top:1px solid var(--line); padding-top:var(--s-4); }
+    .bn:first-child{ border-top:0; padding-top:0; }
+  }
+
+  /* PRICING */
+  #pricing{ background:var(--ink-2); }
+  .tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); align-items:stretch; }
+  @media (max-width:900px){ .tiers{ grid-template-columns:1fr; max-width:440px; margin:0 auto; } }
+  .tier{
+    background:var(--ink);
+    border:1px solid var(--line);
+    padding:var(--s-5);
+    display:flex; flex-direction:column;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .tier:hover{ transform:translateY(-4px); }
+  .tier .t-name{ font-family:"Space Mono",monospace; text-transform:uppercase; letter-spacing:.06em; font-size:var(--t-xs); color:var(--ash); }
+  .tier .price{ font-family:"Barlow Condensed",sans-serif; font-weight:900; font-size:3.25rem; line-height:1; margin:var(--s-3) 0 var(--s-1); }
+  .tier .price small{ font-family:"Space Mono",monospace; font-size:.75rem; color:var(--ash); text-transform:uppercase; letter-spacing:.05em; }
+  .tier .t-desc{ color:var(--ash); font-size:var(--t-sm); margin-bottom:var(--s-4); min-height:2.6em; }
+  .tier ul{ list-style:none; margin:0 0 var(--s-5); padding:0; flex:1; }
+  .tier li{ display:flex; gap:.7ch; padding:9px 0; border-bottom:1px solid var(--line); font-size:var(--t-sm); }
+  .tier li:last-child{ border-bottom:0; }
+  .tier li svg{ width:16px; height:16px; flex:0 0 16px; margin-top:3px; color:var(--acid); }
+  .tier--featured{
+    background:var(--acid); color:var(--ink);
+    border-color:var(--acid);
+    transform:translateY(-10px);
+    box-shadow:0 30px 70px -25px rgba(204,255,0,.35);
+  }
+  .tier--featured:hover{ transform:translateY(-14px); }
+  @media (max-width:900px){ .tier--featured{ transform:none; } .tier--featured:hover{ transform:translateY(-4px);} }
+  .tier--featured .t-name,
+  .tier--featured .price small,
+  .tier--featured .t-desc{ color:rgba(13,13,13,.7); }
+  .tier--featured li{ border-color:rgba(13,13,13,.15); }
+  .tier--featured li svg{ color:var(--ink); }
+  .tier--featured .btn--ghost{ background:var(--ink); color:var(--acid); border-color:var(--ink); }
+  .tier--featured .btn--ghost:hover{ background:var(--ink); }
+  .tier .tag-pop{
+    align-self:flex-start; background:var(--hot); color:var(--paper);
+    font-family:"Space Mono",monospace; font-size:.6875rem; letter-spacing:.08em;
+    text-transform:uppercase; padding:4px 9px; margin-bottom:var(--s-3);
+  }
+
+  /* TESTIMONIALS */
+  .quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); }
+  @media (max-width:900px){ .quotes{ grid-template-columns:1fr; } }
+  .quote{
+    border:1px solid var(--line); background:var(--ink-2);
+    padding:var(--s-5); position:relative;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .quote:hover{ transform:translateY(-4px); border-color:rgba(255,255,255,.28); }
+  .quote .mark{ font-family:"Barlow Condensed",sans-serif; font-size:3.5rem; line-height:.6; color:var(--acid); }
+  .quote .stars{ color:var(--acid); letter-spacing:2px; font-size:.9rem; margin:var(--s-3) 0; }
+  .quote p{ font-size:var(--t-md); line-height:1.35; margin-bottom:var(--s-4); }
+  .quote .who{ display:flex; align-items:center; gap:var(--s-3); }
+  .quote .av{ width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--hot),var(--acid)); flex:0 0 38px; }
+  .quote .who b{ font-family:"Space Mono",monospace; font-size:var(--t-xs); text-transform:uppercase; letter-spacing:.04em; display:block; }
+  .quote .who span{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); }
+
+  /* CONTACT */
+  .contact-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--s-6); align-items:start; }
+  @media (max-width:820px){ .contact-grid{ grid-template-columns:1fr; gap:var(--s-5); } }
+  .contact-copy h2{ font-size:var(--t-xl); line-height:1.0; margin-bottom:var(--s-3); }
+  .contact-copy p{ color:var(--ash); margin-bottom:var(--s-4); max-width:38ch; }
+  .contact-copy .direct{ font-family:"Space Mono",monospace; font-size:var(--t-sm); }
+  .contact-copy .direct a{ color:var(--acid); }
+  form{ display:grid; gap:var(--s-3); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s-3); }
+  @media (max-width:520px){ .row2{ grid-template-columns:1fr; } }
+  label{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:6px; }
+  input,select,textarea{
+    width:100%; background:var(--ink-2); border:1px solid var(--line); color:var(--paper);
+    font-family:"DM Sans",sans-serif; font-size:1rem; padding:13px 14px;
+    transition:border-color .18s ease;
+  }
+  input:focus,select:focus,textarea:focus{ outline:none; border-color:var(--acid); }
+  textarea{ resize:vertical; min-height:110px; }
+  select{ appearance:none; }
+  .form-note{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); }
+  .form-ok{ display:none; background:var(--acid); color:var(--ink); padding:14px 16px; font-family:"Space Mono",monospace; font-size:var(--t-sm); }
+  .form-ok.show{ display:block; }
+
+  /* FOOTER */
+  footer{ border-top:1px solid var(--line); padding:var(--s-5) 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--s-3); }
+  footer .brand{ font-size:1rem; }
+  footer .meta{ color:var(--ash); }
+
+  /* reveal — visible by default; JS opts into the animation */
+  .reveal{ opacity:1; transform:none; }
+  .js .reveal{ opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{ opacity:1; transform:none; transition:none; }
+  }
+  .reveal.d1{ transition-delay:.08s; }
+  .reveal.d2{ transition-delay:.16s; }
+  .reveal.d3{ transition-delay:.24s; }
+
+  /* ============================================================
+     ALIVE + CONVERSION LAYER
+     ============================================================ */
+
+  /* scroll-progress bar */
+  .progress{ position:fixed; top:0; left:0; height:3px; width:100%; z-index:60;
+    background:linear-gradient(90deg, var(--acid), var(--hot));
+    transform:scaleX(0); transform-origin:0 50%; }
+
+  /* acid button: shine sweep + sparkle on hover */
+  .btn--acid{ position:relative; overflow:hidden; isolation:isolate; }
+  .btn--acid::after{ content:""; position:absolute; top:0; left:0; width:45%; height:100%; z-index:1;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform:translateX(-220%) skewX(-18deg); opacity:0; pointer-events:none; }
+  .btn--acid:hover::after{ animation:shine .75s ease forwards; }
+  @keyframes shine{ 0%{transform:translateX(-220%) skewX(-18deg);opacity:.9;} 100%{transform:translateX(320%) skewX(-18deg);opacity:0;} }
+  .btn--acid > *{ position:relative; z-index:2; }
+  .btn--acid::before{ content:"\2726"; position:absolute; z-index:2; top:4px; right:9px; color:var(--ink);
+    font-size:.62em; opacity:0; transform:scale(.2) rotate(0); pointer-events:none; }
+  .btn--acid:hover::before{ animation:spk .6s ease; }
+  @keyframes spk{ 0%{opacity:0;transform:scale(.2) rotate(0);} 45%{opacity:1;transform:scale(1) rotate(25deg);} 100%{opacity:0;transform:scale(.5) rotate(50deg);} }
+
+  /* nav CTA gentle pulse (glow) */
+  .nav-cta .btn--acid{ animation:navpulse 2.8s ease-in-out infinite; }
+  @keyframes navpulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(204,255,0,.5);} 60%{ box-shadow:0 0 0 9px rgba(204,255,0,0);} }
+
+  /* hero image + floating booking card */
+  .hero-media{ position:relative; margin:0; border:1px solid var(--line); overflow:hidden; isolation:isolate;
+    min-height:clamp(420px, 60vh, 580px);
+    background:linear-gradient(150deg,#ff9a3d 0%, #ff2f7a 48%, #b026ff 100%); }
+  .hero-media img{ position:absolute; top:-8%; left:0; width:100%; height:116%; object-fit:cover; z-index:0; will-change:transform; }
+  .hero-media img.img-hidden{ display:none; }
+  .hero-media .scrim{ position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:
+      radial-gradient(115% 85% at 14% 100%, rgba(13,13,13,.9), transparent 55%),
+      linear-gradient(180deg, rgba(13,13,13,.15) 0%, transparent 28%, transparent 44%, rgba(13,13,13,.82) 100%); }
+  .hero-card{ position:absolute; z-index:2; left:var(--s-4); bottom:var(--s-4); width:min(90%, 340px); padding:var(--s-4);
+    background:linear-gradient(160deg, rgba(13,13,13,.76), rgba(13,13,13,.5));
+    border-color:rgba(255,255,255,.14);
+    box-shadow:0 26px 60px -20px rgba(0,0,0,.92); }
+  .hero-card h3{ font-size:1.5rem; margin-bottom:var(--s-3); }
+  @media (max-width:600px){
+    .hero-media{ min-height:0; }
+    .hero-media img{ position:static; height:auto; top:0; aspect-ratio:4/3; }
+    .hero-card{ position:static; width:auto; margin:var(--s-3); }
+  }
+
+  /* step icons bob */
+  .step .ico{ animation:bob 3.4s ease-in-out infinite; }
+  .step:nth-child(2) .ico{ animation-delay:.5s; }
+  .step:nth-child(3) .ico{ animation-delay:1s; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+
+  /* count-up numbers keep tabular width */
+  .cu{ font-variant-numeric:tabular-nums; }
+
+  /* draw-on checkmarks (JS-gated so no-JS shows them fully) */
+  .js .tier li svg path{ stroke-dasharray:26; stroke-dashoffset:26; transition:stroke-dashoffset .55s ease; }
+  .js .tier.in li svg path{ stroke-dashoffset:0; }
+  .js .tier.in li:nth-child(2) svg path{ transition-delay:.12s; }
+  .js .tier.in li:nth-child(3) svg path{ transition-delay:.24s; }
+  .js .tier.in li:nth-child(4) svg path{ transition-delay:.36s; }
+
+  /* featured tier "breathe" glow (opacity only) */
+  .tier--featured{ position:relative; }
+  .tier--featured::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    box-shadow:0 0 55px 4px rgba(204,255,0,.45); opacity:.3; animation:breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{opacity:.22;} 50%{opacity:.6;} }
+
+  /* offer band above reviews */
+  .offerband{ background:var(--acid); color:var(--ink); padding:var(--s-5) 0; }
+  .offerband .wrap{ display:flex; gap:var(--s-4); align-items:center; justify-content:center; text-align:center; flex-wrap:wrap; }
+  .offerband svg{ width:34px; height:34px; flex:0 0 34px; }
+  .offerband .big{ font-family:"Barlow Condensed",sans-serif; font-weight:900; text-transform:uppercase;
+    font-size:clamp(1.5rem, 3vw, 2.3rem); letter-spacing:-.02em; line-height:1; }
+  .offerband .sub{ font-family:"Space Mono",monospace; font-size:var(--t-xs); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* guarantee + FAQ */
+  .assur-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--s-6); align-items:start; }
+  @media (max-width:820px){ .assur-grid{ grid-template-columns:1fr; gap:var(--s-5); } }
+  .gcard{ border:1px solid var(--acid); padding:var(--s-5); background:linear-gradient(160deg, rgba(204,255,0,.07), transparent 70%); }
+  .gcard .badge{ width:54px; height:54px; color:var(--acid); margin-bottom:var(--s-4); }
+  .gcard h3{ font-size:var(--t-lg); margin-bottom:var(--s-3); }
+  .gcard p{ color:var(--ash); margin-bottom:var(--s-4); }
+  .gcard .sign{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--ash); }
+  .faq details{ border-bottom:1px solid var(--line); }
+  .faq details:first-child{ border-top:1px solid var(--line); }
+  .faq summary{ list-style:none; cursor:pointer; padding:var(--s-4) 0; display:flex; justify-content:space-between; gap:var(--s-3); align-items:center;
+    font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; font-size:1.25rem; letter-spacing:-.01em; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; font-family:"Space Mono",monospace; color:var(--acid); font-size:1.3rem; transition:transform .2s ease; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq p{ color:var(--ash); padding:0 0 var(--s-4); max-width:62ch; }
+
+  /* sticky bottom book bar */
+  .bottombar{ position:fixed; left:0; right:0; bottom:0; z-index:55;
+    background:rgba(13,13,13,.94); border-top:1px solid var(--line);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    transform:translateY(110%); transition:transform .45s cubic-bezier(.2,.7,.2,1); }
+  .bottombar.show{ transform:translateY(0); }
+  .bottombar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:var(--s-4); padding-top:12px; padding-bottom:12px; }
+  .bottombar .bb-txt b{ display:block; font-family:"Barlow Condensed",sans-serif; font-weight:800; text-transform:uppercase; font-size:1.15rem; letter-spacing:-.01em; line-height:1.05; }
+  .bottombar .bb-txt span{ font-family:"Space Mono",monospace; font-size:.7rem; color:var(--hot); text-transform:uppercase; letter-spacing:.05em; }
+  .bottombar .bb-txt span .dotlive{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--hot); margin-right:5px; vertical-align:baseline; }
+  body.bar-on{ padding-bottom:74px; }
+  @media (max-width:520px){ .bottombar .bb-txt b{ font-size:1rem; } .bottombar .btn{ padding:12px 16px; } }
+
+  /* one-time slide-in nudge */
+  .nudge{ position:fixed; left:var(--s-4); bottom:96px; z-index:58; max-width:300px;
+    background:var(--ink-2); border:1px solid var(--line); padding:var(--s-4) var(--s-4) var(--s-4);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.8);
+    transform:translateX(-130%); opacity:0; transition:transform .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease; display:none; }
+  .js .nudge{ display:block; }
+  .nudge.show{ transform:translateX(0); opacity:1; }
+  .nudge .close{ position:absolute; top:6px; right:9px; cursor:pointer; color:var(--ash); background:none; border:0; font-size:1.15rem; line-height:1; padding:4px; }
+  .nudge .close:hover{ color:var(--paper); }
+  .nudge .tag{ font-family:"Space Mono",monospace; font-size:var(--t-xs); color:var(--hot); text-transform:uppercase; letter-spacing:.06em; }
+  .nudge h4{ font-family:"Barlow Condensed",sans-serif; font-weight:800; text-transform:uppercase; font-size:1.4rem; letter-spacing:-.01em; margin:6px 0 6px; }
+  .nudge p{ color:var(--ash); font-size:.85rem; margin-bottom:12px; }
+  @media (max-width:520px){ .nudge{ left:8px; right:8px; max-width:none; bottom:88px; } }
+
+  /* honor reduced motion across the alive layer */
+  @media (prefers-reduced-motion: reduce){
+    .nav-cta .btn--acid, .step .ico, .tier--featured::after{ animation:none; }
+    .btn--acid:hover::after, .btn--acid:hover::before{ animation:none; }
+    .js .tier li svg path{ stroke-dashoffset:0; transition:none; }
+    .bottombar, .nudge, .progress{ transition:none; }
+  }
+
+  :focus-visible{ outline:2px solid var(--acid); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============================== NAV ============================== -->
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Cruz Revenue Lab home">Cruz Revenue Lab<span class="dot">_</span></a>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn--acid">Book now <span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================== HERO ============================== -->
+  <header class="hero" id="top">
+    <div class="mesh" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div class="mesh-veil" aria-hidden="true"></div>
+    <div class="grain-lines" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag reveal">
+            <span class="live" aria-hidden="true"></span>
+            <span class="meta">// paid growth for ecom brands</span>
+          </div>
+          <h1 class="reveal d1">More sales from <span class="em-acid">Meta</span> &amp; <span class="em-hot">TikTok.</span> Without the guessing.</h1>
+          <p class="hero-sub reveal d2">We turn the ad budget you're already spending into steady, trackable revenue. No fluff, no vanity metrics, just profit you can bank on.</p>
+          <div class="hero-cta reveal d3">
+            <a href="#contact" class="btn btn--acid">Book now <span class="arw" aria-hidden="true">→</span></a>
+            <a href="#how" class="btn btn--ghost">See how it works</a>
+          </div>
+          <div class="hero-proof reveal d3">
+            <div class="stat"><b>$40M+</b><span>ad spend managed</span></div>
+            <div class="stat"><b>3.4x</b><span>avg blended ROAS</span></div>
+            <div class="stat"><b>60+</b><span>brands scaled</span></div>
+          </div>
+        </div>
+
+        <figure class="hero-media reveal d2">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80"
+               alt="Marketing analytics dashboard showing campaign growth"
+               loading="eager" fetchpriority="high" decoding="async"
+               onerror="this.classList.add('img-hidden')" />
+          <div class="scrim" aria-hidden="true"></div>
+          <aside class="glass hero-card" aria-label="What you get">
+            <div class="g-head">
+              <span class="meta">[ what you get ]</span>
+              <span class="meta em-hot">● live</span>
+            </div>
+            <h3>Your growth engine, built for you.</h3>
+            <ul>
+              <li><span class="plus">+</span> Creative made for how buyers scroll</li>
+              <li><span class="plus">+</span> Campaigns tested and cut weekly</li>
+              <li><span class="plus">+</span> One clear dashboard, real numbers</li>
+            </ul>
+            <a href="#pricing" class="btn btn--acid btn--block">See the plans <span class="arw" aria-hidden="true">→</span></a>
+          </aside>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================== HOW IT WORKS ============================== -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker meta">// how it works &nbsp; [ 03 steps ]</span>
+        <h2>From leaking spend to <span class="hl">scaling profit</span> in three moves.</h2>
+        <p>No long onboarding. No mystery. You see exactly what we do and why, every single week.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal d1">
+          <span class="num">// step.01</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+          <h3>Audit</h3>
+          <p>We dig into your ads, funnel, and numbers to find exactly where money is leaking out. You get a clear picture in days, not months.</p>
+        </div>
+        <div class="step reveal d2">
+          <span class="num">// step.02</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M4 12l8 4 8-4"/><path d="M12 8v12"/></svg>
+          <h3>Build</h3>
+          <p>We build the creative and campaigns that match how your buyers actually scroll on Meta and TikTok, then launch fast and start learning.</p>
+        </div>
+        <div class="step reveal d3">
+          <span class="num">// step.03</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5M21 7h-5"/></svg>
+          <h3>Scale</h3>
+          <p>We push hard on what's working and cut what's not, so every dollar keeps paying off and your revenue climbs month over month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BY THE NUMBERS ============================== -->
+  <section class="bynum" aria-label="By the numbers">
+    <div class="wrap">
+      <span class="meta kick">// by the numbers &nbsp; [ the receipts ]</span>
+      <div class="bynum-grid">
+        <div class="bn"><b><span class="cu" data-to="900" data-dec="0">900</span><span class="u">+</span></b><span>winning ads launched</span></div>
+        <div class="bn"><b><span class="cu" data-to="4.9" data-dec="1">4.9</span><span class="u">★</span></b><span>average client rating</span></div>
+        <div class="bn"><b><span class="cu" data-to="7" data-dec="0">7</span><span class="u"> days</span></b><span>to your first optimized campaign</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PRICING ============================== -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker meta">// pricing &nbsp; [ pick your lane ]</span>
+        <h2>Simple plans. <span class="hl">No lock-in.</span></h2>
+        <p>Start with a teardown or go full done-for-you. Cancel any month. You only stay because it works.</p>
+      </div>
+      <div class="tiers">
+        <!-- Tier 1 -->
+        <div class="tier reveal d1">
+          <span class="t-name">// teardown</span>
+          <div class="price">$750<br><small>one-time</small></div>
+          <p class="t-desc">A full audit of your ads, funnel, and creative with a plan you can run yourself.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Full account &amp; funnel audit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 90-day action plan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Creative hit-list</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 60-min walkthrough call</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost btn--block">Start here <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+        <!-- Tier 2 (featured) -->
+        <div class="tier tier--featured reveal d2">
+          <span class="tag-pop">most picked</span>
+          <span class="t-name">// growth partner</span>
+          <div class="price">$2,500<br><small>per month</small></div>
+          <p class="t-desc">Done-for-you ads and creative on Meta and TikTok, optimized every week.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Full campaign management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 8 fresh ad creatives / month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Weekly optimization &amp; report</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Direct line to your strategist</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost btn--block">Book now <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+        <!-- Tier 3 -->
+        <div class="tier reveal d3">
+          <span class="t-name">// full scale</span>
+          <div class="price">$5,000<br><small>per month</small></div>
+          <p class="t-desc">Everything in Growth plus a dedicated creative team and landing pages.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Everything in Growth Partner</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 20+ creatives &amp; UGC / month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Landing pages built for you</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Priority strategy &amp; roadmap</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost btn--block">Book now <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GUARANTEE + FAQ ============================== -->
+  <section id="assurance">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker meta">// no risk &nbsp; [ read this first ]</span>
+        <h2>The risk is on <span class="hl">me,</span> not you.</h2>
+      </div>
+      <div class="assur-grid">
+        <div class="gcard reveal d1">
+          <svg class="badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>30-day money-back guarantee</h3>
+          <p>Run with me for 30 days. If you don't see a clear lift in your numbers and a plan you trust, I'll refund your management fee in full. You keep every asset and report we made.</p>
+          <p class="sign">// signed, Karl @ Cruz Revenue Lab_</p>
+        </div>
+        <div class="faq reveal d2">
+          <details open>
+            <summary>What if it doesn't work for my store?</summary>
+            <p>Then you don't pay. My 30-day guarantee means if the numbers don't move and you're not confident in the plan, I refund your fee. I take the downside so you can say yes without the fear.</p>
+          </details>
+          <details>
+            <summary>How fast will I see results?</summary>
+            <p>Your first optimized campaign is live within 7 days. Most brands see a real lift in blended ROAS within 3 to 6 weeks, once the testing has enough data to lean on the winners.</p>
+          </details>
+          <details>
+            <summary>Am I locked into a contract?</summary>
+            <p>No. Every plan is month to month. Cancel any time with 7 days notice. You stay because it's working, not because a contract traps you.</p>
+          </details>
+          <details>
+            <summary>Do you work with my platform and size?</summary>
+            <p>Yes. I work with Shopify, WooCommerce, and most major carts, running Meta and TikTok for brands spending roughly $10k to $500k a month. If we're not a fit, I'll tell you straight on our first call.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== OFFER BAND ============================== -->
+  <aside class="offerband" aria-label="Satisfaction guarantee">
+    <div class="wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span class="big">100% satisfaction guarantee</span>
+      <span class="sub">// love the work or your money back</span>
+    </div>
+  </aside>
+
+  <!-- ============================== TESTIMONIALS ============================== -->
+  <section id="results">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker meta">// results &nbsp; [ client love 001 ]</span>
+        <h2>Founders who stopped <span class="hl-hot">guessing.</span></h2>
+      </div>
+      <div class="quotes">
+        <div class="quote reveal d1">
+          <div class="mark" aria-hidden="true">"</div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>We went from a shaky 1.8x to a steady <span class="em-acid">3.6x ROAS</span> in nine weeks. First team that showed me the real numbers.</p>
+          <div class="who"><span class="av" aria-hidden="true"></span><div><b>Maya R.</b><span>DTC skincare, $180k/mo</span></div></div>
+        </div>
+        <div class="quote reveal d2">
+          <div class="mark" aria-hidden="true">"</div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>TikTok was a money pit for us. Karl's team cracked the creative and now it's our <span class="em-acid">best channel.</span></p>
+          <div class="who"><span class="av" aria-hidden="true"></span><div><b>Devon O.</b><span>Apparel brand, $90k/mo</span></div></div>
+        </div>
+        <div class="quote reveal d3">
+          <div class="mark" aria-hidden="true">"</div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>They cut my wasted spend in half and doubled sales in one quarter. I finally trust where my <span class="em-acid">budget goes.</span></p>
+          <div class="who"><span class="av" aria-hidden="true"></span><div><b>Priya S.</b><span>Home goods, $250k/mo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT ============================== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <span class="kicker meta" style="display:block;margin-bottom:16px;">// let's build &nbsp; [ book a call ]</span>
+          <h2>Ready to make your ads <span class="hl">pay off?</span></h2>
+          <p>Tell me about your brand and where you're stuck. I'll come back within one business day with a straight answer on whether I can help.</p>
+          <p class="direct">or email direct: <a href="mailto:business@cruzrevenuelab.com">business@cruzrevenuelab.com</a></p>
+        </div>
+
+        <form class="reveal d1" id="lead-form" novalidate>
+          <div class="row2">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Jordan Lee" required />
+            </div>
+            <div>
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@brand.com" required />
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="site">Store URL</label>
+              <input id="site" name="site" type="text" placeholder="brand.com" />
+            </div>
+            <div>
+              <label for="spend">Monthly ad spend</label>
+              <select id="spend" name="spend">
+                <option>Under $10k</option>
+                <option>$10k – $30k</option>
+                <option>$30k – $100k</option>
+                <option>$100k+</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="msg">What's the goal?</label>
+            <textarea id="msg" name="msg" placeholder="We're stuck at $120k/mo and TikTok isn't converting..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--acid btn--block">Book my call <span class="arw" aria-hidden="true">→</span></button>
+          <p class="form-note">No spam. No hard sell. One honest reply.</p>
+          <div class="form-ok" id="form-ok" role="status">Got it. I'll be in touch within one business day.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STICKY BOOK BAR ============================== -->
+  <div class="bottombar" id="bottombar">
+    <div class="wrap">
+      <div class="bb-txt">
+        <b>Ready to scale your ad spend?</b>
+        <span><span class="dotlive" aria-hidden="true"></span>Only 3 slots left this week</span>
+      </div>
+      <a href="#contact" class="btn btn--acid">Book now <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <!-- ============================== SLIDE-IN NUDGE ============================== -->
+  <div class="nudge" id="nudge" role="dialog" aria-label="Special offer">
+    <button class="close" id="nudge-close" aria-label="Dismiss">×</button>
+    <span class="tag">// still deciding?</span>
+    <h4>Try it free for 14 days</h4>
+    <p>Start a 14 day free trial of the Growth Partner plan. No card needed, cancel anytime.</p>
+    <a href="#contact" class="btn btn--acid btn--block">Start free trial <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer>
+    <div class="wrap">
+      <span class="brand">Cruz Revenue Lab<span class="dot">_</span></span>
+      <span class="meta">© 2026 &nbsp;//&nbsp; paid growth for ecom brands</span>
+      <a href="#top" class="meta" style="color:var(--acid)">back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var doc = document.documentElement;
+      var nav = document.getElementById('nav');
+      var progress = document.getElementById('progress');
+      var heroImg = document.querySelector('.hero-media img');
+      var bar = document.getElementById('bottombar');
+      var hero = document.getElementById('top');
+      var nudge = document.getElementById('nudge');
+      var pricing = document.getElementById('pricing');
+
+      // fade-up reveals (content visible without JS)
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold:0.14, rootMargin:'0px 0px -8% 0px' });
+        reveals.forEach(function(el){ io.observe(el); });
+      } else {
+        reveals.forEach(function(el){ el.classList.add('in'); });
+      }
+
+      // count-up on stats when they scroll in
+      var counters = document.querySelectorAll('.cu');
+      function fmt(v, dec){ return v.toFixed(dec); }
+      function runCount(el){
+        var to = parseFloat(el.getAttribute('data-to'));
+        var dec = parseInt(el.getAttribute('data-dec'), 10) || 0;
+        var dur = 1200, start = null;
+        function step(ts){
+          if(!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(to * eased, dec);
+          if(p < 1){ requestAnimationFrame(step); } else { el.textContent = fmt(to, dec); }
+        }
+        requestAnimationFrame(step);
+      }
+      if (!reduce && 'IntersectionObserver' in window && counters.length){
+        counters.forEach(function(el){ el.textContent = fmt(0, parseInt(el.getAttribute('data-dec'),10)||0); });
+        var cio = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); } });
+        }, { threshold:0.5 });
+        counters.forEach(function(el){ cio.observe(el); });
+      }
+
+      // one master scroll handler (rAF-throttled)
+      var seenNudge = false;
+      try { if (localStorage.getItem('crl_nudge')) seenNudge = true; } catch(e){}
+      var ticking = false;
+      function onScroll(){
+        var y = window.scrollY;
+        nav.classList.toggle('scrolled', y > 24);
+        if (progress){
+          var max = doc.scrollHeight - doc.clientHeight;
+          progress.style.transform = 'scaleX(' + (max > 0 ? (y / max) : 0) + ')';
+        }
+        if (heroImg && !reduce && y < window.innerHeight * 1.2){
+          heroImg.style.transform = 'translateY(' + (-y * 0.045) + 'px)';
+        }
+        if (bar && hero){
+          var show = y > hero.offsetHeight * 0.6;
+          bar.classList.toggle('show', show);
+          document.body.classList.toggle('bar-on', show);
+        }
+        if (nudge && pricing && !seenNudge){
+          var pr = pricing.getBoundingClientRect();
+          if (pr.bottom < window.innerHeight * 0.5){
+            nudge.classList.add('show');
+            seenNudge = true;
+            try { localStorage.setItem('crl_nudge', '1'); } catch(e){}
+            setTimeout(function(){ nudge.classList.remove('show'); }, 7000);
+          }
+        }
+        ticking = false;
+      }
+      window.addEventListener('scroll', function(){
+        if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive:true });
+      onScroll();
+
+      // dismiss nudge
+      var nclose = document.getElementById('nudge-close');
+      if (nclose){ nclose.addEventListener('click', function(){ nudge.classList.remove('show'); }); }
+
+      // demo form handler (no backend)
+      var form = document.getElementById('lead-form');
+      if (form){
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var name = form.name.value.trim(), email = form.email.value.trim();
+          if (!name || !email || email.indexOf('@') === -1){
+            form.reportValidity && form.reportValidity();
+            return;
+          }
+          document.getElementById('form-ok').classList.add('show');
+          form.querySelector('button[type=submit]').textContent = 'Sent ✓';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
